@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>List Agricultural Waste | CropCycle AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            🌾 CropCycle <span>AI</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="farmer.html">Dashboard</a>
+            <a href="listing.html" class="active">List Waste</a>
+            <a href="analysis.html">AI Analysis</a>
+            <a href="buyers.html">Buyers</a>
+            <a href="transport.html">Transport</a>
+        </nav>
+
+        <a href="listing.html" class="nav-btn">
+            + New Listing
+        </a>
+
+    </header>
+
+
+    <!-- =====================================================
+         PAGE HEADER
+    ====================================================== -->
+
+    <section class="page-header">
+
+        <div class="page-header-content">
+
+            <p class="tagline">
+                🌾 SELL YOUR AGRICULTURAL WASTE
+            </p>
+
+            <h1>
+                Create Waste Listing
+            </h1>
+
+            <p>
+                Enter your agricultural waste details and let CropCycle AI
+                estimate its value and find suitable buyers.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="form-page">
+
+
+        <!-- =================================================
+             FORM CARD
+        ================================================== -->
+
+        <div class="card listing-card">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h2>
+                        🌾 Waste Details
+                    </h2>
+
+                    <p>
+                        Provide accurate information for better AI recommendations.
+                    </p>
+
+                </div>
+
+                <span class="badge blue">
+                    AI POWERED
+                </span>
+
+            </div>
+
+
+            <!-- =================================================
+                 FORM
+            ================================================== -->
+
+            <form id="listingForm">
+
+
+                <!-- =========================================
+                     CROP TYPE
+                ========================================== -->
+
+                <div class="form-group">
+
+                    <label for="cropType">
+                        Crop Waste Type
+                        <span class="required">*</span>
+                    </label>
+
+                    <select
+                        id="cropType"
+                        name="cropType"
+                        required
+                    >
+
+                        <option value="">
+                            Select crop waste
+                        </option>
+
+                        <option value="Paddy Straw">
+                            🌾 Paddy Straw
+                        </option>
+
+                        <option value="Sugarcane Residue">
+                            🌱 Sugarcane Residue
+                        </option>
+
+                        <option value="Cotton Stalk">
+                            🌿 Cotton Stalk
+                        </option>
+
+                        <option value="Maize Residue">
+                            🌽 Maize Residue
+                        </option>
+
+                        <option value="Coconut Waste">
+                            🥥 Coconut Waste
+                        </option>
+
+                        <option value="Groundnut Residue">
+                            🥜 Groundnut Residue
+                        </option>
+
+                    </select>
+
+                    <small>
+                        Select the type of agricultural residue you want to sell.
+                    </small>
+
+                </div>
+
+
+                <!-- =========================================
+                     QUANTITY
+                ========================================== -->
+
+                <div class="form-group">
+
+                    <label for="quantity">
+                        Quantity
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="input-with-unit">
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            name="quantity"
+                            min="1"
+                            placeholder="Enter quantity"
+                            required
+                        >
+
+                        <span>
+                            kg
+                        </span>
+
+                    </div>
+
+                    <small>
+                        Enter the approximate available quantity in kilograms.
+                    </small>
+
+                </div>
+
+
+                <!-- =========================================
+                     QUALITY
+                ========================================== -->
+
+                <div class="form-group">
+
+                    <label for="quality">
+                        Waste Quality
+                        <span class="required">*</span>
+                    </label>
+
+                    <select
+                        id="quality"
+                        name="quality"
+                        required
+                    >
+
+                        <option value="">
+                            Select quality
+                        </option>
+
+                        <option value="Excellent">
+                            ⭐ Excellent
+                        </option>
+
+                        <option value="Good">
+                            👍 Good
+                        </option>
+
+                        <option value="Average">
+                            🙂 Average
+                        </option>
+
+                        <option value="Poor">
+                            ⚠️ Poor
+                        </option>
+
+                    </select>
+
+                    <small>
+                        Better quality can increase the estimated selling value.
+                    </small>
+
+                </div>
+
+
+                <!-- =========================================
+                     LOCATION
+                ========================================== -->
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Location
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="Enter village / city"
+                        required
+                    >
+
+                    <small>
+                        Location helps CropCycle AI find nearby buyers and transport.
+                    </small>
+
+                </div>
+
+
+                <!-- =========================================
+                     WASTE IMAGE
+                ========================================== -->
+
+                <div class="form-group">
+
+                    <label for="wasteImage">
+                        Waste Image
+                        <span class="optional">
+                            (Optional)
+                        </span>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="wasteImage"
+                        name="wasteImage"
+                        accept="image/*"
+                    >
+
+                    <small>
+                        Upload a photo of the waste for future AI image analysis.
+                    </small>
+
+
+                    <!-- Image Preview -->
+
+                    <div class="image-preview-container">
+
+                        <img
+                            id="imagePreview"
+                            src=""
+                            alt="Waste Preview"
+                            style="display:none;"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     ADDITIONAL INFORMATION
+                ========================================== -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Additional Information
+                        <span class="optional">
+                            (Optional)
+                        </span>
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        placeholder="Add any additional information about the waste..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- =========================================
+                     AI INFORMATION BOX
+                ========================================== -->
+
+                <div class="alert success">
+
+                    <div>
+                        🤖
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            How CropCycle AI helps
+                        </strong>
+
+                        <br>
+
+                        After submission, AI will estimate the waste value,
+                        analyze demand, identify suitable buyers and
+                        calculate an estimated transportation cost.
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     SUBMIT BUTTONS
+                ========================================== -->
+
+                <div class="form-actions">
+
+                    <a
+                        href="farmer.html"
+                        class="btn secondary"
+                    >
+                        ← Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn primary"
+                    >
+                        🤖 Analyze Waste →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- =================================================
+             HOW IT WORKS
+        ================================================== -->
+
+        <div class="card mt-20">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h2>
+                        🔄 How It Works
+                    </h2>
+
+                    <p>
+                        CropCycle AI processes your listing in a few simple steps.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="three-column">
+
+
+                <!-- Step 1 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        1️⃣
+                    </div>
+
+                    <h3>
+                        Upload Waste
+                    </h3>
+
+                    <p>
+                        Enter crop type, quantity, quality and location.
+                    </p>
+
+                </div>
+
+
+                <!-- Step 2 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        2️⃣
+                    </div>
+
+                    <h3>
+                        AI Analysis
+                    </h3>
+
+                    <p>
+                        AI estimates value and demand for your waste.
+                    </p>
+
+                </div>
+
+
+                <!-- Step 3 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        3️⃣
+                    </div>
+
+                    <h3>
+                        Find Best Buyer
+                    </h3>
+
+                    <p>
+                        Get buyer and transportation recommendations.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             QUICK EXAMPLE
+        ================================================== -->
+
+        <div class="card mt-20">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h2>
+                        💡 Example
+                    </h2>
+
+                    <p>
+                        See how a listing can be converted into value.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="flow">
+
+
+                <div class="flow-item">
+
+                    <div>
+                        🌾
+                    </div>
+
+                    <strong>
+                        Paddy Straw
+                    </strong>
+
+                    <small>
+                        1,200 kg
+                    </small>
+
+                </div>
+
+
+                <span>
+                    →
+                </span>
+
+
+                <div class="flow-item">
+
+                    <div>
+                        🤖
+                    </div>
+
+                    <strong>
+                        AI Valuation
+                    </strong>
+
+                    <small>
+                        ₹9,600
+                    </small>
+
+                </div>
+
+
+                <span>
+                    →
+                </span>
+
+
+                <div class="flow-item">
+
+                    <div>
+                        🏭
+                    </div>
+
+                    <strong>
+                        Best Buyer
+                    </strong>
+
+                    <small>
+                        94% Match
+                    </small>
+
+                </div>
+
+
+                <span>
+                    →
+                </span>
+
+
+                <div class="flow-item">
+
+                    <div>
+                        🚛
+                    </div>
+
+                    <strong>
+                        Smart Transport
+                    </strong>
+
+                    <small>
+                        Optimized Cost
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div>
+
+            <a href="index.html" class="logo">
+                🌾 CropCycle <span>AI</span>
+            </a>
+
+            <p class="mt-10">
+                Turning agricultural waste into value.
+            </p>
+
+        </div>
+
+        <p>
+            © <span class="current-year">2026</span>
+            CropCycle AI. Waste Less. Earn More.
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

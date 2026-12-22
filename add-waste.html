@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>List Agricultural Waste - CropCycle AI</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="dashboard-nav">
+
+        <a href="index.html"
+           class="logo">
+            🌱 CropCycle <span>AI</span>
+        </a>
+
+        <div class="user-menu">
+
+            <a href="dashboard.html"
+               class="btn btn-outline">
+                ← Dashboard
+            </a>
+
+            <button
+                onclick="handleLogout()"
+                class="btn btn-outline"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= MAIN FORM ================= -->
+
+    <main class="form-page">
+
+        <div class="page-header">
+
+            <span class="badge">
+                🌾 FARMER
+            </span>
+
+            <h1>
+                List Your Agricultural Waste
+            </h1>
+
+            <p>
+                Enter your waste details and let
+                CropCycle AI estimate its market value.
+            </p>
+
+        </div>
+
+
+        <!-- ================= FORM CARD ================= -->
+
+        <div class="form-card">
+
+            <form id="addWasteForm">
+
+
+                <!-- ================= WASTE TYPE ================= -->
+
+                <label for="wasteType">
+                    Waste Type *
+                </label>
+
+                <select
+                    id="wasteType"
+                    name="wasteType"
+                    required
+                >
+
+                    <option value="">
+                        Select waste type
+                    </option>
+
+                    <option value="Paddy Straw">
+                        🌾 Paddy Straw
+                    </option>
+
+                    <option value="Sugarcane Residue">
+                        🌱 Sugarcane Residue
+                    </option>
+
+                    <option value="Cotton Stalk">
+                        🌿 Cotton Stalk
+                    </option>
+
+                    <option value="Maize Residue">
+                        🌽 Maize Residue
+                    </option>
+
+                    <option value="Coconut Waste">
+                        🥥 Coconut Waste
+                    </option>
+
+                    <option value="Groundnut Residue">
+                        🥜 Groundnut Residue
+                    </option>
+
+                    <option value="Other">
+                        ♻️ Other
+                    </option>
+
+                </select>
+
+
+                <!-- ================= QUANTITY ================= -->
+
+                <label for="wasteQuantity">
+                    Quantity (Kg) *
+                </label>
+
+                <input
+                    type="number"
+                    id="wasteQuantity"
+                    name="quantity"
+                    placeholder="Example: 1000"
+                    min="1"
+                    step="1"
+                    required
+                >
+
+
+                <!-- ================= LOCATION ================= -->
+
+                <label for="wasteLocation">
+                    Location *
+                </label>
+
+                <input
+                    type="text"
+                    id="wasteLocation"
+                    name="location"
+                    placeholder="Village / City / District"
+                    required
+                >
+
+
+                <!-- ================= AVAILABLE DATE ================= -->
+
+                <label for="availableDate">
+                    Available Date *
+                </label>
+
+                <input
+                    type="date"
+                    id="availableDate"
+                    name="availableDate"
+                    required
+                >
+
+
+                <!-- ================= PRICE ================= -->
+
+                <label for="wastePrice">
+                    Your Selling Price (₹ / Kg) *
+                </label>
+
+                <input
+                    type="number"
+                    id="wastePrice"
+                    name="price"
+                    placeholder="Example: 8"
+                    min="1"
+                    step="0.50"
+                    required
+                >
+
+
+                <!-- ================= AI ANALYSIS ================= -->
+
+                <div class="ai-box">
+
+                    <div>
+
+                        <span style="font-size:30px;">
+                            🤖
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                AI Waste Valuation
+                            </strong>
+
+                            <p>
+                                Get an estimated value based
+                                on waste type and quantity.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        onclick="showAIRecommendation()"
+                        class="btn btn-primary"
+                    >
+                        Analyze with AI
+                    </button>
+
+                </div>
+
+
+                <!-- ================= AI RESULT ================= -->
+
+                <div
+                    id="aiResult"
+                    class="ai-result-box hidden"
+                >
+
+                    <h3>
+                        🤖 AI Recommendation
+                    </h3>
+
+                    <p>
+                        Recommended market price:
+                    </p>
+
+                    <h2 id="recommendedPrice">
+                        ₹0 / Kg
+                    </h2>
+
+                    <p>
+                        Estimated total value:
+                    </p>
+
+                    <h2 id="estimatedTotal">
+                        ₹0
+                    </h2>
+
+                </div>
+
+
+                <!-- ================= DESCRIPTION ================= -->
+
+                <label for="wasteDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="wasteDescription"
+                    name="description"
+                    rows="5"
+                    placeholder="Describe the condition, quality, moisture level, or any other details about the waste..."
+                ></textarea>
+
+
+                <!-- ================= SUBMIT ================= -->
+
+                <button
+                    type="submit"
+                    class="btn btn-primary full"
+                    style="margin-top:25px;"
+                >
+                    🌾 List Waste for Sale
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- ================= INFORMATION ================= -->
+
+        <div
+            class="premium-section"
+            style="margin-top:30px;"
+        >
+
+            <div>
+
+                <span class="badge">
+                    💡 TIP
+                </span>
+
+                <h2>
+                    Get Better Offers
+                </h2>
+
+                <p>
+                    Add accurate quantity, location and
+                    quality details to help buyers make
+                    faster decisions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="logo">
+            🌱 CropCycle <span>AI</span>
+        </div>
+
+        <p>
+            © 2026 CropCycle AI.
+            Sustainable Agriculture Through Technology.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/app.js"></script>
+
+
+    <!-- ================= FARMER ACCESS CHECK ================= -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const user =
+                    getCurrentUser();
+
+                /*
+                 * User must login first
+                 */
+
+                if (!user) {
+
+                    alert(
+                        "Please login first."
+                    );
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
+
+
+                /*
+                 * Only farmers can
+                 * list agricultural waste
+                 */
+
+                if (
+                    user.role.toLowerCase() !==
+                    "farmer"
+                ) {
+
+                    alert(
+                        "Only farmers can list agricultural waste."
+                    );
+
+                    window.location.href =
+                        "dashboard.html";
+
+                    return;
+                }
+
+
+                /*
+                 * Set minimum available
+                 * date to today
+                 */
+
+                const dateInput =
+                    document.getElementById(
+                        "availableDate"
+                    );
+
+                if (dateInput) {
+
+                    const today =
+                        new Date()
+                            .toISOString()
+                            .split("T")[0];
+
+                    dateInput.min =
+                        today;
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

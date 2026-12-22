@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Waste Details - CropCycle AI</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="dashboard-nav">
+
+        <a href="index.html"
+           class="logo">
+            🌱 CropCycle <span>AI</span>
+        </a>
+
+        <div class="user-menu">
+
+            <a href="marketplace.html"
+               class="btn btn-outline">
+                ← Marketplace
+            </a>
+
+            <a href="dashboard.html"
+               class="btn btn-outline">
+                Dashboard
+            </a>
+
+            <button
+                onclick="handleLogout()"
+                class="btn btn-outline">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="details-page">
+
+        <!--
+            app.js will automatically load
+            the selected waste listing here.
+        -->
+
+        <div id="wasteDetails">
+
+            <div class="details-card">
+
+                <div class="waste-icon">
+                    🌾
+                </div>
+
+                <h1>
+                    Loading Waste Details...
+                </h1>
+
+                <p>
+                    Please wait while we load
+                    the agricultural waste information.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="logo">
+            🌱 CropCycle <span>AI</span>
+        </div>
+
+        <p>
+            © 2026 CropCycle AI.
+            Sustainable Agriculture Through Technology.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/app.js"></script>
+
+
+    <!-- ================= ACCESS CHECK ================= -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const user =
+                    getCurrentUser();
+
+
+                /*
+                 * Login required
+                 */
+
+                if (!user) {
+
+                    alert(
+                        "Please login first."
+                    );
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Marketplace - CropCycle AI</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="dashboard-nav">
+
+        <a href="index.html"
+           class="logo">
+            🌱 CropCycle <span>AI</span>
+        </a>
+
+        <div class="user-menu">
+
+            <a href="dashboard.html"
+               class="btn btn-outline">
+                ← Dashboard
+            </a>
+
+            <a href="transaction.html"
+               class="btn btn-outline">
+                Transactions
+            </a>
+
+            <button
+                onclick="handleLogout()"
+                class="btn btn-outline">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="dashboard">
+
+        <!-- ================= PAGE HEADER ================= -->
+
+        <section class="page-header">
+
+            <span class="badge">
+                🌾 AGRICULTURAL MARKETPLACE
+            </span>
+
+            <h1>
+                Find Agricultural Waste
+            </h1>
+
+            <p>
+                Discover agricultural waste from farmers
+                and connect directly with suppliers.
+            </p>
+
+        </section>
+
+
+        <!-- ================= SEARCH ================= -->
+
+        <section class="market-filter">
+
+            <input
+                type="text"
+                id="marketSearch"
+                placeholder="🔎 Search by waste type or location..."
+                oninput="searchMarketplace()"
+            >
+
+            <select
+                id="wasteFilter"
+                onchange="filterWaste()"
+            >
+
+                <option value="">
+                    All Waste Types
+                </option>
+
+                <option value="Paddy Straw">
+                    🌾 Paddy Straw
+                </option>
+
+                <option value="Sugarcane Residue">
+                    🌱 Sugarcane Residue
+                </option>
+
+                <option value="Cotton Stalk">
+                    🌿 Cotton Stalk
+                </option>
+
+                <option value="Maize Residue">
+                    🌽 Maize Residue
+                </option>
+
+                <option value="Coconut Waste">
+                    🥥 Coconut Waste
+                </option>
+
+                <option value="Groundnut Residue">
+                    🥜 Groundnut Residue
+                </option>
+
+                <option value="Other">
+                    ♻️ Other
+                </option>
+
+            </select>
+
+        </section>
+
+
+        <!-- ================= MARKETPLACE ================= -->
+
+        <section>
+
+            <div
+                id="marketplaceContainer"
+                class="market-grid"
+            >
+
+                <!--
+                    Waste listings will be loaded
+                    automatically from app.js.
+                -->
+
+                <div class="step-card">
+
+                    <h3>
+                        Loading Marketplace...
+                    </h3>
+
+                    <p>
+                        Finding available agricultural
+                        waste listings.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FARMER CTA ================= -->
+
+        <section
+            class="premium-section"
+            style="margin-top:50px;"
+        >
+
+            <div>
+
+                <span class="badge">
+                    👨‍🌾 FARMERS
+                </span>
+
+                <h2>
+                    Have Agricultural Waste to Sell?
+                </h2>
+
+                <p>
+                    List your agricultural residue and
+                    connect with potential buyers.
+                </p>
+
+            </div>
+
+            <a
+                href="add-waste.html"
+                class="btn btn-primary"
+            >
+                List Waste →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="logo">
+            🌱 CropCycle <span>AI</span>
+        </div>
+
+        <p>
+            © 2026 CropCycle AI.
+            Sustainable Agriculture Through Technology.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/app.js"></script>
+
+
+    <!-- ================= MARKETPLACE FILTER ================= -->
+
+    <script>
+
+        function filterWaste() {
+
+            const filter =
+                document.getElementById(
+                    "wasteFilter"
+                ).value;
+
+            const search =
+                document.getElementById(
+                    "marketSearch"
+                ).value
+                .toLowerCase()
+                .trim();
+
+
+            let listings =
+                getWasteListings()
+                .filter(
+                    waste =>
+                        waste.status ===
+                        "Available"
+                );
+
+
+            /*
+             * Waste type filter
+             */
+
+            if (filter) {
+
+                listings =
+                    listings.filter(
+                        waste =>
+                            waste.wasteType ===
+                            filter
+                    );
+
+            }
+
+
+            /*
+             * Search filter
+             */
+
+            if (search) {
+
+                listings =
+                    listings.filter(
+                        waste =>
+
+                            waste.wasteType
+                                .toLowerCase()
+                                .includes(search)
+
+                            ||
+
+                            waste.location
+                                .toLowerCase()
+                                .includes(search)
+                    );
+
+            }
+
+
+            displayFilteredListings(
+                listings
+            );
+
+        }
+
+
+        function displayFilteredListings(
+            listings
+        ) {
+
+            const container =
+                document.getElementById(
+                    "marketplaceContainer"
+                );
+
+
+            if (!container) return;
+
+
+            /*
+             * No listings
+             */
+
+            if (listings.length === 0) {
+
+                container.innerHTML = `
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            🔎
+                        </div>
+
+                        <h3>
+                            No Waste Found
+                        </h3>
+
+                        <p>
+                            No agricultural waste
+                            matches your search.
+                            Try another waste type
+                            or location.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return;
+            }
+
+
+            /*
+             * Display listings
+             */
+
+            container.innerHTML =
+                listings.map(
+                    waste => `
+
+                    <div class="waste-card">
+
+                        <div class="waste-icon">
+                            ${getWasteIcon(
+                                waste.wasteType
+                            )}
+                        </div>
+
+
+                        <h3>
+                            ${escapeHTML(
+                                waste.wasteType
+                            )}
+                        </h3>
+
+
+                        <p>
+                            📦 Quantity:
+                            <strong>
+                                ${waste.quantity} Kg
+                            </strong>
+                        </p>
+
+
+                        <p>
+                            💰 Price:
+                            <strong>
+                                ₹${waste.pricePerKg}/Kg
+                            </strong>
+                        </p>
+
+
+                        <p>
+                            📍 Location:
+                            ${escapeHTML(
+                                waste.location
+                            )}
+                        </p>
+
+
+                        <p>
+                            👨‍🌾 Farmer:
+                            ${escapeHTML(
+                                waste.farmerName
+                            )}
+                        </p>
+
+
+                        <p>
+                            📅 Available:
+                            ${escapeHTML(
+                                waste.availableDate
+                            )}
+                        </p>
+
+
+                        <div class="waste-price">
+                            ₹${waste.pricePerKg}/Kg
+                        </div>
+
+
+                        <a
+                            href="waste-details.html?id=${waste.id}"
+                            class="btn btn-primary full"
+                        >
+                            View Details →
+                        </a>
+
+                    </div>
+
+                `
+                ).join("");
+
+        }
+
+
+        /*
+         * Override search function so that
+         * both search and type filter work together.
+         */
+
+        function searchMarketplace() {
+
+            filterWaste();
+
+        }
+
+
+        /*
+         * Load marketplace when page opens.
+         */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const user =
+                    getCurrentUser();
+
+
+                /*
+                 * Login required
+                 */
+
+                if (!user) {
+
+                    alert(
+                        "Please login first."
+                    );
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+
+                }
+
+
+                /*
+                 * Display listings
+                 */
+
+                filterWaste();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - CropCycle AI</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="dashboard-nav">
+
+        <a href="index.html" class="logo">
+            🌱 CropCycle <span>AI</span>
+        </a>
+
+        <div class="user-menu">
+
+            <a href="dashboard.html"
+               class="btn btn-outline">
+                ← Dashboard
+            </a>
+
+            <button
+                onclick="handleLogout()"
+                class="btn btn-outline">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="profile-page">
+
+        <!-- ================= HEADER ================= -->
+
+        <section class="page-header">
+
+            <span class="badge">
+                👤 MY PROFILE
+            </span>
+
+            <h1>
+                Account Profile
+            </h1>
+
+            <p>
+                View your CropCycle AI account details.
+            </p>
+
+        </section>
+
+
+        <!-- ================= PROFILE CARD ================= -->
+
+        <section class="profile-card">
+
+            <!-- PROFILE AVATAR -->
+
+            <div class="profile-avatar">
+                👤
+            </div>
+
+
+            <!-- USER NAME -->
+
+            <h2 id="profileName">
+                User
+            </h2>
+
+
+            <!-- USER ROLE -->
+
+            <div class="role-badge"
+                 id="profileRole">
+                User
+            </div>
+
+
+            <!-- ================= DETAILS ================= -->
+
+            <div class="profile-details">
+
+
+                <!-- EMAIL -->
+
+                <div class="profile-detail">
+
+                    <span class="detail-icon">
+                        📧
+                    </span>
+
+                    <div>
+
+                        <small>
+                            Email Address
+                        </small>
+
+                        <strong id="profileEmail">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="profile-detail">
+
+                    <span class="detail-icon">
+                        📱
+                    </span>
+
+                    <div>
+
+                        <small>
+                            Phone Number
+                        </small>
+
+                        <strong id="profilePhone">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOCATION -->
+
+                <div class="profile-detail">
+
+                    <span class="detail-icon">
+                        📍
+                    </span>
+
+                    <div>
+
+                        <small>
+                            Location
+                        </small>
+
+                        <strong id="profileLocation">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ROLE -->
+
+                <div class="profile-detail">
+
+                    <span class="detail-icon">
+                        🌱
+                    </span>
+
+                    <div>
+
+                        <small>
+                            Account Type
+                        </small>
+
+                        <strong id="profileRoleText">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PLAN -->
+
+                <div class="profile-detail">
+
+                    <span class="detail-icon">
+                        ⭐
+                    </span>
+
+                    <div>
+
+                        <small>
+                            Current Plan
+                        </small>
+
+                        <strong id="profilePlan">
+                            Free
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ACTIONS ================= -->
+
+            <div class="profile-actions">
+
+                <a
+                    href="pricing.html"
+                    class="btn btn-primary"
+                >
+                    ⭐ Upgrade Plan
+                </a>
+
+                <a
+                    href="transaction.html"
+                    class="btn btn-outline"
+                >
+                    📊 My Transactions
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ROLE INFORMATION ================= -->
+
+        <section
+            class="premium-section"
+            style="margin-top:40px;"
+        >
+
+            <div>
+
+                <span class="badge">
+                    🌱 CROP CYCLE AI
+                </span>
+
+                <h2 id="roleHeading">
+                    Welcome to CropCycle AI
+                </h2>
+
+                <p id="roleDescription">
+                    Your account helps you participate
+                    in the agricultural waste marketplace.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= QUICK LINKS ================= -->
+
+        <section>
+
+            <div class="page-header">
+
+                <h2>
+                    Quick Links
+                </h2>
+
+            </div>
+
+
+            <div class="action-grid">
+
+
+                <!-- DASHBOARD -->
+
+                <a
+                    href="dashboard.html"
+                    class="action-card"
+                >
+
+                    <span>
+                        🏠
+                    </span>
+
+                    <h3>
+                        Dashboard
+                    </h3>
+
+                    <p>
+                        View your account overview.
+                    </p>
+
+                </a>
+
+
+                <!-- MARKETPLACE -->
+
+                <a
+                    href="marketplace.html"
+                    class="action-card"
+                >
+
+                    <span>
+                        🔎
+                    </span>
+
+                    <h3>
+                        Marketplace
+                    </h3>
+
+                    <p>
+                        Find agricultural waste.
+                    </p>
+
+                </a>
+
+
+                <!-- TRANSACTIONS -->
+
+                <a
+                    href="transaction.html"
+                    class="action-card"
+                >
+
+                    <span>
+                        📊
+                    </span>
+
+                    <h3>
+                        Transactions
+                    </h3>
+
+                    <p>
+                        View your transaction history.
+                    </p>
+
+                </a>
+
+
+                <!-- PRICING -->
+
+                <a
+                    href="pricing.html"
+                    class="action-card"
+                >
+
+                    <span>
+                        ⭐
+                    </span>
+
+                    <h3>
+                        Plans
+                    </h3>
+
+                    <p>
+                        Explore premium features.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="logo">
+            🌱 CropCycle <span>AI</span>
+        </div>
+
+        <p>
+            © 2026 CropCycle AI.
+            Sustainable Agriculture Through Technology.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/app.js"></script>
+
+
+    <!-- ================= PROFILE LOGIC ================= -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const user =
+                    getCurrentUser();
+
+
+                /*
+                 * Login required
+                 */
+
+                if (!user) {
+
+                    alert(
+                        "Please login first."
+                    );
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
+
+
+                /*
+                 * Name
+                 */
+
+                const name =
+                    document.getElementById(
+                        "profileName"
+                    );
+
+                if (name) {
+
+                    name.textContent =
+                        user.name;
+
+                }
+
+
+                /*
+                 * Email
+                 */
+
+                const email =
+                    document.getElementById(
+                        "profileEmail"
+                    );
+
+                if (email) {
+
+                    email.textContent =
+                        user.email;
+
+                }
+
+
+                /*
+                 * Phone
+                 */
+
+                const phone =
+                    document.getElementById(
+                        "profilePhone"
+                    );
+
+                if (phone) {
+
+                    phone.textContent =
+                        user.phone;
+
+                }
+
+
+                /*
+                 * Location
+                 */
+
+                const location =
+                    document.getElementById(
+                        "profileLocation"
+                    );
+
+                if (location) {
+
+                    location.textContent =
+                        user.location;
+
+                }
+
+
+                /*
+                 * Role Badge
+                 */
+
+                const role =
+                    document.getElementById(
+                        "profileRole"
+                    );
+
+                if (role) {
+
+                    role.textContent =
+                        user.role;
+
+                }
+
+
+                /*
+                 * Role Text
+                 */
+
+                const roleText =
+                    document.getElementById(
+                        "profileRoleText"
+                    );
+
+                if (roleText) {
+
+                    roleText.textContent =
+                        user.role;
+
+                }
+
+
+                /*
+                 * Plan
+                 */
+
+                const plan =
+                    document.getElementById(
+                        "profilePlan"
+                    );
+
+                if (plan) {
+
+                    plan.textContent =
+                        user.plan;
+
+                }
+
+
+                /*
+                 * Role-specific information
+                 */
+
+                const heading =
+                    document.getElementById(
+                        "roleHeading"
+                    );
+
+                const description =
+                    document.getElementById(
+                        "roleDescription"
+                    );
+
+
+                if (
+                    user.role.toLowerCase() ===
+                    "farmer"
+                ) {
+
+                    if (heading) {
+
+                        heading.textContent =
+                            "👨‍🌾 Farmer Account";
+
+                    }
+
+                    if (description) {
+
+                        description.textContent =
+                            "List your agricultural waste, " +
+                            "connect with buyers, get AI-powered " +
+                            "price recommendations and track your sales.";
+
+                    }
+
+                } else {
+
+                    if (heading) {
+
+                        heading.textContent =
+                            "🏭 Buyer Account";
+
+                    }
+
+                    if (description) {
+
+                        description.textContent =
+                            "Find agricultural waste from farmers, " +
+                            "compare available materials, purchase " +
+                            "waste and track your transactions.";
+
+                    }
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

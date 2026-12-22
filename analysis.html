@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Waste Analysis | CropCycle AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            🌾 CropCycle <span>AI</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="farmer.html">Dashboard</a>
+            <a href="listing.html">List Waste</a>
+            <a href="analysis.html" class="active">AI Analysis</a>
+            <a href="buyers.html">Buyers</a>
+            <a href="transport.html">Transport</a>
+        </nav>
+
+        <a href="listing.html" class="nav-btn">
+            + New Listing
+        </a>
+
+    </header>
+
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <section class="page-header">
+
+        <div class="page-header-content">
+
+            <p class="tagline">
+                🤖 AI POWERED ANALYSIS
+            </p>
+
+            <h1>
+                Agricultural Waste Analysis
+            </h1>
+
+            <p>
+                CropCycle AI analyzes your agricultural waste,
+                estimates its value and recommends the best selling option.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="ai-analysis">
+
+
+        <!-- ================= AI STATUS ================= -->
+
+        <div class="alert success">
+
+            <div>
+                🤖
+            </div>
+
+            <div>
+
+                <strong>
+                    AI Analysis Completed
+                </strong>
+
+                <br>
+
+                Your agricultural waste has been analyzed successfully.
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= WASTE IDENTIFICATION ================= -->
+
+        <div class="ai-result">
+
+            <div class="ai-result-header">
+
+                <div class="ai-result-icon">
+                    🌾
+                </div>
+
+                <div>
+
+                    <h2 id="analysisCropType">
+                        Paddy Straw
+                    </h2>
+
+                    <p>
+                        AI identified agricultural residue
+                    </p>
+
+                </div>
+
+                <span class="badge green">
+                    96% CONFIDENCE
+                </span>
+
+            </div>
+
+
+            <div class="analysis-grid">
+
+
+                <!-- Waste Type -->
+
+                <div class="analysis-box blue">
+
+                    <span>
+                        Waste Type
+                    </span>
+
+                    <strong id="analysisWasteType">
+                        Paddy Straw
+                    </strong>
+
+                </div>
+
+
+                <!-- Quantity -->
+
+                <div class="analysis-box">
+
+                    <span>
+                        Quantity
+                    </span>
+
+                    <strong id="analysisQuantity">
+                        1,200 kg
+                    </strong>
+
+                </div>
+
+
+                <!-- Quality -->
+
+                <div class="analysis-box green">
+
+                    <span>
+                        Quality
+                    </span>
+
+                    <strong id="analysisQuality">
+                        Good
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= VALUE ESTIMATION ================= -->
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h2>
+                        💰 AI Value Estimation
+                    </h2>
+
+                    <p>
+                        Estimated market value based on waste characteristics.
+                    </p>
+
+                </div>
+
+                <span class="badge blue">
+                    AI ESTIMATE
+                </span>
+
+            </div>
+
+
+            <div class="analysis-grid">
+
+
+                <div class="analysis-box blue">
+
+                    <span>
+                        Estimated Price / kg
+                    </span>
+
+                    <strong id="estimatedPrice">
+                        ₹8
+                    </strong>
+
+                </div>
+
+
+                <div class="analysis-box green">
+
+                    <span>
+                        Estimated Total Value
+                    </span>
+
+                    <strong id="estimatedValue">
+                        ₹9,600
+                    </strong>
+
+                </div>
+
+
+                <div class="analysis-box orange">
+
+                    <span>
+                        Demand Level
+                    </span>
+
+                    <strong id="demandLevel">
+                        High
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- VALUE FACTORS -->
+
+            <div class="mt-30">
+
+                <h3>
+                    📊 Value Factors
+                </h3>
+
+                <p class="text-muted">
+                    AI considers multiple factors before estimating the value.
+                </p>
+
+
+                <div class="progress-wrapper">
+
+                    <div class="progress-header">
+                        <span>Market Demand</span>
+                        <span>90%</span>
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress"
+                            style="width:90%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progress-wrapper">
+
+                    <div class="progress-header">
+                        <span>Waste Quality</span>
+                        <span>82%</span>
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress"
+                            style="width:82%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progress-wrapper">
+
+                    <div class="progress-header">
+                        <span>Location Advantage</span>
+                        <span>76%</span>
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress"
+                            style="width:76%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progress-wrapper">
+
+                    <div class="progress-header">
+                        <span>Historical Price Trend</span>
+                        <span>84%</span>
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress"
+                            style="width:84%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= POTENTIAL USES ================= -->
+
+        <div class="card mt-20">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h2>
+                        🔄 Potential Uses
+                    </h2>
+
+                    <p>
+                        Industries that can use this agricultural residue.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="three-column">
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ⚡
+                    </div>
+
+                    <h3>
+                        Biomass Energy
+                    </h3>
+
+                    <p>
+                        Can be processed as biomass fuel.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        🏭
+                    </div>
+
+                    <h3>
+                        Biofuel
+                    </h3>
+
+                    <p>
+                        Can be used as raw material for bioenergy.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        🌱
+                    </div>
+
+                    <h3>
+                        Compost
+                    </h3>
+
+                    <p>
+                        Can be converted into useful organic material.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= PROFIT ESTIMATION ================= -->
+
+        <div class="card mt-20">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h2>
+                        📈 Profit Estimation
+                    </h2>
+
+                    <p>
+                        Estimated return after transportation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="analysis-grid">
+
+
+                <!-- Waste Value -->
+
+                <div class="analysis-box">
+
+                    <span>
+                        Waste Value
+                    </span>
+
+                    <strong id="profitWasteValue">
+                        ₹9,600
+                    </strong>
+
+                </div>
+
+
+                <!-- Transport -->
+
+                <div class="analysis-box orange">
+
+                    <span>
+                        Estimated Transport
+                    </span>
+
+                    <strong id="transportCost">
+                        ₹1,200
+                    </strong>
+
+                </div>
+
+
+                <!-- Net Return -->
+
+                <div class="analysis-box green">
+
+                    <span>
+                        Estimated Net Return
+                    </span>
+
+                    <strong id="netReturn">
+                        ₹8,400
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="profit-summary">
+
+                <div class="profit-summary-header">
+
+                    <span>
+                        💰 Potential Farmer Earnings
+                    </span>
+
+                    <strong id="profitSummary">
+                        ₹8,400
+                    </strong>
+
+                </div>
+
+                <p class="text-muted">
+                    Selecting a nearby buyer can reduce transportation
+                    expenses and improve the farmer's final return.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= AI RECOMMENDATION ================= -->
+
+        <div class="card mt-20">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h2>
+                        🤖 AI Recommendation
+                    </h2>
+
+                    <p>
+                        Best option based on value, demand and distance.
+                    </p>
+
+                </div>
+
+                <span class="badge green">
+                    RECOMMENDED
+                </span>
+
+            </div>
+
+
+            <div class="ai-result">
+
+                <div class="ai-result-header">
+
+                    <div class="ai-result-icon">
+                        🏭
+                    </div>
+
+                    <div>
+
+                        <h2 id="recommendedBuyer">
+                            GreenBio Energy
+                        </h2>
+
+                        <p id="buyerType">
+                            Biomass Processing Industry
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="analysis-grid">
+
+
+                    <div class="analysis-box green">
+
+                        <span>
+                            Match Score
+                        </span>
+
+                        <strong id="buyerMatch">
+                            94%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="analysis-box blue">
+
+                        <span>
+                            Distance
+                        </span>
+
+                        <strong id="buyerDistance">
+                            18 km
+                        </strong>
+
+                    </div>
+
+
+                    <div class="analysis-box orange">
+
+                        <span>
+                            Expected Offer
+                        </span>
+
+                        <strong id="buyerOffer">
+                            ₹9,300
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="alert success mt-20">
+
+                    <div>
+                        💡
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Why this buyer?
+                        </strong>
+
+                        <br>
+
+                        High demand, competitive price,
+                        shorter distance and lower transport cost.
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="buyers.html"
+                    class="btn primary"
+                >
+                    View All Buyer Matches →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= FINAL FLOW ================= -->
+
+        <div class="card mt-20">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h2>
+                        🎯 CropCycle AI Recommendation
+                    </h2>
+
+                    <p>
+                        Complete waste-selling decision.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="flow">
+
+
+                <!-- Waste -->
+
+                <div class="flow-item">
+
+                    <div>
+                        🌾
+                    </div>
+
+                    <strong id="flowCropType">
+                        Paddy Straw
+                    </strong>
+
+                    <small id="flowQuantity">
+                        1,200 kg
+                    </small>
+
+                </div>
+
+
+                <span>
+                    →
+                </span>
+
+
+                <!-- AI -->
+
+                <div class="flow-item">
+
+                    <div>
+                        🤖
+                    </div>
+
+                    <strong>
+                        AI Valuation
+                    </strong>
+
+                    <small id="flowValue">
+                        ₹9,600
+                    </small>
+
+                </div>
+
+
+                <span>
+                    →
+                </span>
+
+
+                <!-- Buyer -->
+
+                <div class="flow-item">
+
+                    <div>
+                        🏭
+                    </div>
+
+                    <strong id="flowBuyer">
+                        Best Buyer
+                    </strong>
+
+                    <small id="flowMatch">
+                        94% Match
+                    </small>
+
+                </div>
+
+
+                <span>
+                    →
+                </span>
+
+
+                <!-- Transport -->
+
+                <div class="flow-item">
+
+                    <div>
+                        🚛
+                    </div>
+
+                    <strong>
+                        Smart Transport
+                    </strong>
+
+                    <small id="flowTransport">
+                        ₹1,200
+                    </small>
+
+                </div>
+
+
+                <span>
+                    →
+                </span>
+
+
+                <!-- Return -->
+
+                <div class="flow-item">
+
+                    <div>
+                        💰
+                    </div>
+
+                    <strong>
+                        Net Return
+                    </strong>
+
+                    <small id="flowReturn">
+                        ₹8,400
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="text-center mt-30">
+
+                <a
+                    href="buyers.html"
+                    class="btn primary"
+                >
+                    Find & Select Buyer →
+                </a>
+
+                <a
+                    href="listing.html"
+                    class="btn secondary"
+                >
+                    Analyze Another Waste
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div>
+
+            <a href="index.html" class="logo">
+                🌾 CropCycle <span>AI</span>
+            </a>
+
+            <p class="mt-10">
+                Turning agricultural waste into value.
+            </p>
+
+        </div>
+
+        <p>
+            © <span class="current-year">2026</span>
+            CropCycle AI. Waste Less. Earn More.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

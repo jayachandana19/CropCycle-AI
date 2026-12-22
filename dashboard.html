@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard - CropCycle AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<nav class="dashboard-nav">
+
+    <div class="logo">
+        🌱 CropCycle <span>AI</span>
+    </div>
+
+    <div class="user-menu">
+
+        <span id="userName">
+            User
+        </span>
+
+        <button
+            onclick="logout()"
+            class="btn btn-outline"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</nav>
+
+
+<main class="dashboard">
+
+    <div class="welcome">
+
+        <div>
+
+            <p>Welcome back 👋</p>
+
+            <h1 id="welcomeName">
+                User
+            </h1>
+
+            <span id="roleBadge" class="role-badge">
+                Farmer
+            </span>
+
+        </div>
+
+        <a
+            href="pricing.html"
+            class="premium-badge"
+        >
+            ⭐ Upgrade to Premium
+        </a>
+
+    </div>
+
+
+    <div class="dashboard-stats">
+
+        <div class="stat-box">
+
+            <div class="stat-icon">♻️</div>
+
+            <div>
+
+                <p>Total Listings</p>
+
+                <h2 id="listingCount">0</h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-box">
+
+            <div class="stat-icon">💰</div>
+
+            <div>
+
+                <p>Total Earnings</p>
+
+                <h2 id="earnings">₹0</h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-box">
+
+            <div class="stat-icon">🤝</div>
+
+            <div>
+
+                <p>Transactions</p>
+
+                <h2 id="transactionCount">0</h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-box">
+
+            <div class="stat-icon">⭐</div>
+
+            <div>
+
+                <p>Plan</p>
+
+                <h2 id="planName">
+                    Free
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <section id="farmerDashboard">
+
+        <h2>Farmer Actions</h2>
+
+        <div class="action-grid">
+
+            <a href="add-waste.html" class="action-card">
+
+                <span>➕</span>
+
+                <h3>Add Waste</h3>
+
+                <p>
+                    List your agricultural waste
+                </p>
+
+            </a>
+
+
+            <a href="marketplace.html" class="action-card">
+
+                <span>🏭</span>
+
+                <h3>Find Buyers</h3>
+
+                <p>
+                    Discover potential buyers
+                </p>
+
+            </a>
+
+
+            <a href="transaction.html" class="action-card">
+
+                <span>📦</span>
+
+                <h3>Transactions</h3>
+
+                <p>
+                    Track your transactions
+                </p>
+
+            </a>
+
+
+            <a href="profile.html" class="action-card">
+
+                <span>👤</span>
+
+                <h3>My Profile</h3>
+
+                <p>
+                    Manage your account
+                </p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section id="buyerDashboard">
+
+        <h2>Buyer Actions</h2>
+
+        <div class="action-grid">
+
+            <a href="marketplace.html" class="action-card">
+
+                <span>🔎</span>
+
+                <h3>Browse Waste</h3>
+
+                <p>
+                    Find agricultural waste
+                </p>
+
+            </a>
+
+
+            <a href="transaction.html" class="action-card">
+
+                <span>🛒</span>
+
+                <h3>My Purchases</h3>
+
+                <p>
+                    View purchased waste
+                </p>
+
+            </a>
+
+
+            <a href="profile.html" class="action-card">
+
+                <span>👤</span>
+
+                <h3>My Profile</h3>
+
+                <p>
+                    Manage your account
+                </p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="premium-section">
+
+        <div>
+
+            <span class="badge">
+                ⭐ PREMIUM
+            </span>
+
+            <h2>
+                Unlock AI-powered features
+            </h2>
+
+            <p>
+                Get advanced valuation, demand prediction,
+                analytics and unlimited listings.
+            </p>
+
+        </div>
+
+        <a
+            href="pricing.html"
+            class="btn btn-primary"
+        >
+            Upgrade ₹299/month
+        </a>
+
+    </section>
+
+</main>
+
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

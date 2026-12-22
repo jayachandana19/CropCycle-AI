@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Transactions - CropCycle AI</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="dashboard-nav">
+
+        <a href="index.html"
+           class="logo">
+            🌱 CropCycle <span>AI</span>
+        </a>
+
+        <div class="user-menu">
+
+            <a href="dashboard.html"
+               class="btn btn-outline">
+                ← Dashboard
+            </a>
+
+            <a href="marketplace.html"
+               class="btn btn-outline">
+                Marketplace
+            </a>
+
+            <button
+                onclick="handleLogout()"
+                class="btn btn-outline">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="dashboard">
+
+        <!-- ================= HEADER ================= -->
+
+        <section class="page-header">
+
+            <span class="badge">
+                📊 TRANSACTION HISTORY
+            </span>
+
+            <h1>
+                My Transactions
+            </h1>
+
+            <p>
+                View all your agricultural waste
+                buying and selling transactions.
+            </p>
+
+        </section>
+
+
+        <!-- ================= SUMMARY ================= -->
+
+        <section class="dashboard-stats">
+
+            <div class="stat-box">
+
+                <div class="stat-icon">
+                    📊
+                </div>
+
+                <div>
+
+                    <p>
+                        Total Transactions
+                    </p>
+
+                    <h2 id="totalTransactions">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon">
+                    💰
+                </div>
+
+                <div>
+
+                    <p>
+                        Total Value
+                    </p>
+
+                    <h2 id="totalValue">
+                        ₹0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon">
+                    🌾
+                </div>
+
+                <div>
+
+                    <p>
+                        Waste Traded
+                    </p>
+
+                    <h2 id="totalWaste">
+                        0 Kg
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TRANSACTIONS ================= -->
+
+        <section>
+
+            <div class="page-header">
+
+                <h2>
+                    Transaction History
+                </h2>
+
+                <p>
+                    Your completed purchases and sales.
+                </p>
+
+            </div>
+
+
+            <div
+                id="transactionsContainer"
+                class="transactions-list"
+            >
+
+                <div class="step-card">
+
+                    <h3>
+                        Loading Transactions...
+                    </h3>
+
+                    <p>
+                        Please wait while we load
+                        your transaction history.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MARKETPLACE CTA ================= -->
+
+        <section
+            class="premium-section"
+            style="margin-top:40px;"
+        >
+
+            <div>
+
+                <span class="badge">
+                    🌱 CROP CYCLE AI
+                </span>
+
+                <h2>
+                    Continue Trading
+                </h2>
+
+                <p>
+                    Find more agricultural waste
+                    or list your own waste.
+                </p>
+
+            </div>
+
+            <a
+                href="marketplace.html"
+                class="btn btn-primary"
+            >
+                Open Marketplace →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="logo">
+            🌱 CropCycle <span>AI</span>
+        </div>
+
+        <p>
+            © 2026 CropCycle AI.
+            Sustainable Agriculture Through Technology.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/app.js"></script>
+
+
+    <!-- ================= TRANSACTION LOGIC ================= -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const user =
+                    getCurrentUser();
+
+
+                /*
+                 * Login required
+                 */
+
+                if (!user) {
+
+                    alert(
+                        "Please login first."
+                    );
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
+
+
+                /*
+                 * Get transactions
+                 */
+
+                const transactions =
+                    getTransactions()
+                    .filter(
+                        transaction =>
+                            transaction.buyerId === user.id ||
+                            transaction.farmerId === user.id
+                    );
+
+
+                /*
+                 * Total transactions
+                 */
+
+                const totalTransactions =
+                    document.getElementById(
+                        "totalTransactions"
+                    );
+
+
+                if (totalTransactions) {
+
+                    totalTransactions.textContent =
+                        transactions.length;
+
+                }
+
+
+                /*
+                 * Calculate total value
+                 */
+
+                let totalValue = 0;
+
+                let totalWaste = 0;
+
+
+                transactions.forEach(
+                    transaction => {
+
+                        totalValue +=
+                            Number(
+                                transaction.totalAmount
+                            ) || 0;
+
+
+                        totalWaste +=
+                            Number(
+                                transaction.quantity
+                            ) || 0;
+
+                    }
+                );
+
+
+                /*
+                 * Display total value
+                 */
+
+                const totalValueElement =
+                    document.getElementById(
+                        "totalValue"
+                    );
+
+
+                if (totalValueElement) {
+
+                    totalValueElement.textContent =
+                        "₹" +
+                        totalValue.toLocaleString(
+                            "en-IN"
+                        );
+
+                }
+
+
+                /*
+                 * Display total waste
+                 */
+
+                const totalWasteElement =
+                    document.getElementById(
+                        "totalWaste"
+                    );
+
+
+                if (totalWasteElement) {
+
+                    totalWasteElement.textContent =
+                        totalWaste.toLocaleString(
+                            "en-IN"
+                        ) +
+                        " Kg";
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account - CropCycle AI</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+</head>
+
+<body class="auth-body">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            🌱 CropCycle <span>AI</span>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="login.html"
+               class="btn btn-outline">
+                Login
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= SIGNUP SECTION ================= -->
+
+    <main class="auth-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="auth-left">
+
+            <span class="badge">
+                🌱 Join CropCycle AI
+            </span>
+
+            <h1>
+                Create Your
+                <span>CropCycle Account</span>
+            </h1>
+
+            <p>
+                Join our AI-powered agricultural waste
+                marketplace and turn waste into opportunity.
+            </p>
+
+
+            <div class="auth-feature">
+                👨‍🌾 Farmers can sell agricultural waste
+            </div>
+
+            <div class="auth-feature">
+                🏭 Buyers can purchase agricultural waste
+            </div>
+
+            <div class="auth-feature">
+                🤖 AI-powered waste valuation
+            </div>
+
+            <div class="auth-feature">
+                🚚 Connect with transportation providers
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="auth-card">
+
+            <h2>
+                Create Account
+            </h2>
+
+            <p class="form-subtitle">
+                Fill in your details to get started.
+            </p>
+
+
+            <!-- ================= SIGNUP FORM ================= -->
+
+            <form id="signupForm">
+
+                <!-- FULL NAME -->
+
+                <label for="signupName">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="signupName"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+
+                <!-- EMAIL -->
+
+                <label for="signupEmail">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+
+                <!-- PHONE -->
+
+                <label for="signupPhone">
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="signupPhone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+
+
+                <!-- ROLE -->
+
+                <label for="signupRole">
+                    I am a
+                </label>
+
+                <select
+                    id="signupRole"
+                    name="role"
+                    required
+                >
+
+                    <option value="">
+                        Select your role
+                    </option>
+
+                    <option value="Farmer">
+                        👨‍🌾 Farmer
+                    </option>
+
+                    <option value="Buyer">
+                        🏭 Buyer
+                    </option>
+
+                </select>
+
+
+                <!-- LOCATION -->
+
+                <label for="signupLocation">
+                    Location
+                </label>
+
+                <input
+                    type="text"
+                    id="signupLocation"
+                    name="location"
+                    placeholder="Enter your village / city"
+                    required
+                >
+
+
+                <!-- PASSWORD -->
+
+                <label for="signupPassword">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    name="password"
+                    placeholder="Create a password"
+                    minlength="6"
+                    required
+                >
+
+
+                <!-- TERMS -->
+
+                <div style="
+                    display:flex;
+                    align-items:center;
+                    gap:8px;
+                    margin-top:18px;
+                ">
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        required
+                        style="width:auto;"
+                    >
+
+                    <label
+                        for="terms"
+                        style="
+                            margin:0;
+                            font-size:13px;
+                            font-weight:400;
+                        "
+                    >
+                        I agree to the CropCycle AI
+                        terms and conditions.
+                    </label>
+
+                </div>
+
+
+                <!-- CREATE ACCOUNT -->
+
+                <button
+                    type="submit"
+                    class="btn btn-primary full"
+                    style="margin-top:25px;"
+                >
+                    Create Account →
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+
+            <div class="auth-bottom">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="logo">
+            🌱 CropCycle <span>AI</span>
+        </div>
+
+        <p>
+            © 2026 CropCycle AI.
+            Sustainable Agriculture Through Technology.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
